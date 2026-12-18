@@ -453,7 +453,8 @@ window.hayrideBoot = (() => {
         let timer;
         const renew = () => {
           clearTimeout(timer);
-          timer = setTimeout(() => controller.abort(), 18000);
+          // A cold Pages connection can stall all parallel streams for 20–40 seconds.
+          timer = setTimeout(() => controller.abort(), 60000);
         };
         try {
           renew();
@@ -484,10 +485,10 @@ window.hayrideBoot = (() => {
         }
       }
     }
-    function gameScript() {
+    function gameScript(attempt = 0) {
       return new Promise((resolve, reject) => {
         const tag = document.createElement("script");
-        tag.src = script;
+        tag.src = attempt ? script + '?retry=' + attempt : script;
         tag.async = true;
         tag.onload = () => {
           code = 12;
@@ -495,7 +496,12 @@ window.hayrideBoot = (() => {
           if (!window.launchHayride) reject(Error("Could not load the game script"));
           else resolve(window.launchHayride);
         };
-        tag.onerror = () => reject(problem("Game files could not load. Check your connection and retry."));
+        tag.onerror = () => {
+          tag.remove();
+          if (attempt >= 2)
+            reject(problem("Game files could not load. Check your connection and retry."));
+          else setTimeout(() => resolve(gameScript(attempt + 1)), 400 * (attempt + 1));
+        };
         document.head.appendChild(tag);
       });
     }

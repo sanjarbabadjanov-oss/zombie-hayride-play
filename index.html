@@ -275,16 +275,16 @@ main:not([data-ready]) #hud {
   display: block;
   aspect-ratio: 1;
   background-image: var(--sheet);
-  background-size: 800% 100%;
-  background-position: calc(var(--index) * 100% / 7) 0;
+  background-size: 900% 100%;
+  background-position: calc(var(--index) * 100% / 8) 0;
   background-repeat: no-repeat;
   filter: drop-shadow(0 0.08em 0.015em #3d1239a1);
 }
 #hud #pearl {
   left: 1.35em;
   top: 1.22em;
-  width: 6.58em;
-  height: 6.58em;
+  width: 7.03em;
+  height: 7.03em;
   background: radial-gradient(ellipse at 60% 20%, #51ffdf, #08adad 60%, #176289);
   box-shadow:
     var(--trim),
@@ -318,6 +318,23 @@ main:not([data-ready]) #hud {
 }
 #hud #pearl[data-mood="scared"] {
   background: radial-gradient(ellipse at 40% 0%, #ffbb52, #e02348 72%);
+}
+#hud #pearl[data-mood="shout"] {
+  background: radial-gradient(ellipse at 38% 23%, #fffb7a, #ff8112 67%);
+}
+#pearl[data-mood="shout"] .mug {
+  --index: 8;
+  animation: fright 0.105s ease-in-out infinite alternate;
+}
+#pearl[data-mood="shout"]:after {
+  content: "";
+  position: absolute;
+  left: 96%;
+  top: 43%;
+  width: 42%;
+  height: 42%;
+  background: #fff5b1;
+  clip-path: polygon(0 35%, 75% 0, 84% 18%, 0% 40%, 100% 42%, 99% 60%, 0 45%, 76% 79%, 65% 95%, 0 48%);
 }
 #pearl[data-mood="scared"] .mug {
   --index: 6;
@@ -360,13 +377,13 @@ main:not([data-ready]) #hud {
   }
 }
 #condition {
-  left: 5em;
-  top: 2.4em;
-  width: 18.7em;
-  height: 3.24em;
+  left: 1.35em;
+  top: 9.22em;
+  width: 16.8em;
+  height: 3.12em;
   display: flex;
   align-items: center;
-  padding: 0 0.67em 0 3.28em;
+  padding: 0 0.77em 0 3.83em;
   gap: 0.4em;
   --fill: #14d5a8;
   --glint: #88ffc3;
@@ -387,8 +404,13 @@ main:not([data-ready]) #hud {
   }
 }
 #condition svg {
-  width: 2.28em;
+  position: absolute;
+  left: -0.38em;
+  top: 50%;
+  translate: 0 -50%;
+  width: 4.09em;
   rotate: -2deg;
+  filter: drop-shadow(0 0.14em 0.05em #501536);
 }
 #durability {
   flex: 1;
@@ -430,10 +452,10 @@ main:not([data-ready]) #hud {
 }
 #route {
   position: absolute;
-  top: 2.3em;
+  top: 1.88em;
   left: 50%;
   translate: -50% 0;
-  height: 0.89em;
+  height: 0.74em;
   width: 33em;
   border: 0.155em solid var(--bone);
   border-radius: 1em;
@@ -570,11 +592,13 @@ main:not([data-ready]) #hud {
 #tally {
   position: absolute;
   display: flex;
-  align-items: center;
-  gap: 0.7em;
-  left: 50%;
-  bottom: 1.15em;
-  translate: -50% 0;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 0.69em;
+  right: 1.32em;
+  bottom: 1.22em;
+  height: 8.71em;
 }
 #hud #points,
 #hud #rack {
@@ -636,7 +660,7 @@ main:not([data-ready]) #hud {
 }
 .warning {
   position: absolute;
-  top: 68%;
+  top: 61%;
   width: 3.54em;
   filter: drop-shadow(0 0.23em 0.18em #4e203cc4);
   animation: rev 0.36s ease-in-out infinite alternate;
@@ -937,7 +961,7 @@ window.hayrideBoot = (() => {
 })();
     </script>
     <script>
-      hayrideBoot.site("drive-4fd8eb9c2230.js",[{"url":"wheels-4670a2f4e9de.bin","size":1175669},{"url":"wagon-684f0fdfc2dd.bin","size":351932},{"url":"fair-cd2fbe2bb6e7.bin","size":130051},{"url":"cast-7f444ef45696.bin","size":445254}]).catch(hayrideBoot.fail);
+      hayrideBoot.site("drive-3a77bee36c88.js",[{"url":"wheels-4670a2f4e9de.bin","size":1175669},{"url":"wagon-684f0fdfc2dd.bin","size":351932},{"url":"fair-cd2fbe2bb6e7.bin","size":130051},{"url":"cast-7f444ef45696.bin","size":445254}]).catch(hayrideBoot.fail);
     </script>
   </body>
 </html>

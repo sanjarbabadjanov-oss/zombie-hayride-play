@@ -7,7 +7,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23008896%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2226%22%20fill%3D%22%23ffae28%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22%23af3723%22%2F%3E%3Cpath%20stroke%3D%22%23ffce59%22%20stroke-width%3D%225%22%20d%3D%22m11%2030%2022%2022M16%2016l32%2032M30%2011l22%2022M12%2034l23-23M17%2048l31-31M31%2052l21-21%22%2F%3E%3C%2Fsvg%3E"
     />
-    <title>Zombie Hayride · County Fair · Step 5</title>
+    <title>Zombie Hayride · County Fair · Step 6</title>
     <style>
       * {
         box-sizing: border-box;
@@ -27,8 +27,8 @@
       }
       main {
         position: relative;
-        aspect-ratio: 16/9;
-        width: min(100vw, 177.77778vh);
+        width: 100%;
+        height: 100%;
         overflow: hidden;
         container-type: inline-size;
       }
@@ -37,7 +37,6 @@
         width: 100%;
         height: 100%;
       }
-      #points,
       button {
         position: absolute;
         display: flex;
@@ -51,34 +50,7 @@
         border-radius: 2cqw;
         color: #fff8da;
       }
-      #points {
-        left: 50%;
-        bottom: 1.13cqw;
-        translate: -50%;
-        height: 3.02cqw;
-        min-width: 8.1cqw;
-        padding: 0 1.03cqw 0 0.36cqw;
-        gap: 0.43cqw;
-        font:
-          1000 1.94cqw/1 "Arial Black",
-          Arial,
-          sans-serif;
-        font-variant-numeric: tabular-nums;
-        letter-spacing: 0.05cqw;
-        text-shadow: 0 0.13cqw 0 #bd5a25;
-        pointer-events: none;
-      }
-      #points svg {
-        width: 2.52cqw;
-        height: 2.52cqw;
-        transform: rotate(-10deg);
-      }
       #pause {
-        right: 1.45cqw;
-        top: 1.31cqw;
-        width: 3.3cqw;
-        height: 3.3cqw;
-        padding: 0.63cqw;
         cursor: pointer;
       }
       #pause:hover,
@@ -269,6 +241,454 @@ main:not([data-ready]) #pause {
     transition: none;
   }
 }
+      /* The HUD measures itself against the shorter dimension of a 16:9 viewport.
+   The scene still extends to the window edges on ultra-wide displays. */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font:
+    900 min(1vw, 1.778vh) / 1 "Arial Black",
+    Arial,
+    sans-serif;
+  color: #fff7da;
+  --ink: #382040;
+  --bone: #fff6d3;
+  --amber: #ffcb38;
+  --berry: #d9264b;
+  --sea: #26e4bd;
+  --edge: 0.21em;
+  --trim: 0 0.21em 0 #401733a6, 0 0.32em 0.76em #3f123546, inset 0 0.16em 0.02em #fff2;
+}
+main:not([data-ready]) #hud {
+  display: none;
+}
+#hud .plaque,
+#hud #points {
+  position: absolute;
+  border: max(1.5px, var(--edge)) solid var(--bone);
+  box-shadow: var(--trim);
+  background: linear-gradient(172deg, #602c4c, #321f41 85%);
+  border-radius: 4em;
+}
+#hud .mug {
+  display: block;
+  aspect-ratio: 1;
+  background-image: var(--sheet);
+  background-size: 800% 100%;
+  background-position: calc(var(--index) * 100% / 7) 0;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0.08em 0.015em #3d1239a1);
+}
+#hud #pearl {
+  left: 1.35em;
+  top: 1.22em;
+  width: 6.58em;
+  height: 6.58em;
+  background: radial-gradient(ellipse at 60% 20%, #51ffdf, #08adad 60%, #176289);
+  box-shadow:
+    var(--trim),
+    inset 0 0 0 0.18em #43203e;
+}
+#pearl .mug {
+  position: absolute;
+  width: 103%;
+  left: -2%;
+  bottom: 5%;
+  --index: 5;
+}
+#pearl .grab {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+#pearl .grab circle {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 6;
+  stroke-dasharray: var(--grab) 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+#pearl .sweat,
+#pearl .dizzy {
+  display: none;
+  position: absolute;
+  filter: drop-shadow(0 0.08em 0.1em #662345cc);
+}
+#hud #pearl[data-mood="scared"] {
+  background: radial-gradient(ellipse at 40% 0%, #ffbb52, #e02348 72%);
+}
+#pearl[data-mood="scared"] .mug {
+  --index: 6;
+  animation: fright 0.23s ease-in-out infinite alternate;
+}
+#pearl[data-mood="scared"] .sweat {
+  display: block;
+  width: 34%;
+  bottom: 14%;
+  right: -6%;
+}
+#hud #pearl[data-mood="drunk"] {
+  background: radial-gradient(ellipse at 55% 0%, #ff71d6, #9c43cf 65%, #5621a5);
+}
+#pearl[data-mood="drunk"] .mug {
+  --index: 7;
+  animation: tipsy 1.36s cubic-bezier(0.46, 0, 0.54, 1) infinite alternate;
+}
+#pearl[data-mood="drunk"] .dizzy {
+  display: block;
+  width: 63%;
+  top: 0;
+  right: -13%;
+  transform: rotate(20deg);
+}
+@keyframes fright {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+@keyframes tipsy {
+  from {
+    rotate: -17deg;
+  }
+  to {
+    rotate: 36deg;
+  }
+}
+#condition {
+  left: 5em;
+  top: 2.4em;
+  width: 18.7em;
+  height: 3.24em;
+  display: flex;
+  align-items: center;
+  padding: 0 0.67em 0 3.28em;
+  gap: 0.4em;
+  --fill: #14d5a8;
+  --glint: #88ffc3;
+}
+#condition[data-level="low"] {
+  --fill: #ff961a;
+  --glint: #ffeb71;
+}
+#condition[data-level="danger"] {
+  --fill: #f21d47;
+  --glint: #ff9274;
+  animation: danger 0.64s ease-in-out infinite alternate;
+}
+@keyframes danger {
+  to {
+    border-color: #ff5363;
+    box-shadow: 0 0 1.32em #ff3056;
+  }
+}
+#condition svg {
+  width: 2.28em;
+  rotate: -2deg;
+}
+#durability {
+  flex: 1;
+  position: relative;
+  height: 1.5em;
+  overflow: hidden;
+  border-radius: 0.32em;
+  background: #221326;
+  box-shadow:
+    0 0 0 0.13em #160c21,
+    0 0.16em 0 0.09em #fff3;
+  transform: skew(-11deg);
+}
+#durability i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--left);
+}
+#durability .strength {
+  background:
+    linear-gradient(#fff9, transparent 18%, transparent 76%, #0003),
+    linear-gradient(var(--glint), var(--fill) 47%);
+}
+#durability .dent {
+  background: #ffd4a2;
+  transition: width 0.4s ease-out 0.08s;
+}
+#durability:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(10% - 0.112em),
+    #291533 calc(10% - 0.112em) 10%
+  );
+}
+#route {
+  position: absolute;
+  top: 2.3em;
+  left: 50%;
+  translate: -50% 0;
+  height: 0.89em;
+  width: 33em;
+  border: 0.155em solid var(--bone);
+  border-radius: 1em;
+  background: #402348e8;
+  box-shadow:
+    0 0.18em 0 #3b153785,
+    0 0 0.53em #40173460;
+}
+#route div {
+  position: absolute;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #fff9a4, #ffcb26 65%, #ffa229);
+  width: var(--pos);
+  height: 100%;
+}
+#route i,
+#route b,
+#route em {
+  position: absolute;
+  width: 1.1em;
+  height: 1.1em;
+  top: 50%;
+  translate: -50% -50%;
+  border: 0.16em solid var(--bone);
+  border-radius: 100%;
+  background: var(--ink);
+  box-shadow:
+    0 0.14em 0 #3b153785,
+    0 0 0.33em #40173460;
+}
+#route b {
+  z-index: 1;
+  width: 1.55em;
+  height: 1.55em;
+  left: var(--pos);
+  background: radial-gradient(circle at 27% 17%, #ffbc6e, #ff4c25 45%, #a20d3c);
+}
+#route em {
+  width: 2.96em;
+  height: 2.96em;
+  left: 100%;
+  display: grid;
+  place-items: center;
+}
+#route em svg {
+  width: 85%;
+}
+#task,
+#outcome {
+  display: flex;
+  align-items: center;
+  padding: 0 1em 0 3.45em;
+  height: 3.32em;
+  top: 1.67em;
+  right: 7.3em;
+  gap: 0.5em;
+}
+#task strong {
+  font-size: 1.13em;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0.12em 0.02em #25112e;
+}
+#task div {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  left: -1.25em;
+  width: 4.25em;
+  height: 4.25em;
+  border-radius: 50%;
+  border: 0.19em solid var(--bone);
+  background: #dc324a;
+  box-shadow: 0 0.2em 0.07em #461738c7;
+}
+#task .mug {
+  position: absolute;
+  width: 110%;
+  left: -6%;
+  bottom: 3%;
+}
+#task b,
+#task em {
+  position: absolute;
+  bottom: -8%;
+  right: -7%;
+  width: 1.9em;
+  height: 1.9em;
+  filter: drop-shadow(0 0.1em 0.06em #3e1e42);
+}
+#task em {
+  display: none;
+  border-radius: 100%;
+  background: #069c8d;
+  border: 0.09em solid var(--bone);
+  padding: 0.1em;
+}
+#hud #task.complete {
+  background: linear-gradient(#109697, #106365);
+}
+#task.complete b {
+  display: none;
+}
+#task.complete div {
+  background: #14cdb7;
+}
+#task.complete em {
+  display: block;
+}
+#micTarget {
+  position: absolute;
+  translate: -50% -100%;
+  width: 2.46em;
+  height: 2.46em;
+  background: var(--berry);
+  border: 0.17em solid var(--bone);
+  border-radius: 50%;
+  box-shadow: 0 0.15em 0.13em #63294780;
+  animation: bob 0.35s ease-in-out alternate infinite;
+}
+#micTarget:after {
+  content: "";
+  position: absolute;
+  inset: auto auto -0.57em 50%;
+  translate: -50% 0;
+  border-top: 0.46em solid var(--bone);
+  border-left: 0.38em solid transparent;
+  border-right: 0.38em solid transparent;
+}
+@keyframes bob {
+  to {
+    transform: translateY(-0.35em);
+  }
+}
+#tally {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  left: 50%;
+  bottom: 1.15em;
+  translate: -50% 0;
+}
+#hud #points,
+#hud #rack {
+  position: relative;
+  inset: auto;
+  translate: none;
+  height: 4.01em;
+  padding: 0 1em;
+  font: inherit;
+  white-space: nowrap;
+}
+#hud #points {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3.64em;
+  min-width: 9.54em;
+  transform-origin: 90% center;
+  font-variant-numeric: tabular-nums;
+}
+#hud #points span {
+  font-size: 2.58em;
+  letter-spacing: 0.026em;
+  line-height: 1;
+  text-shadow: 0 0.075em 0 #bd5a25;
+}
+#hud #points svg {
+  width: 4.66em;
+  height: 4.66em;
+  position: absolute;
+  left: -1.1em;
+  bottom: -0.19em;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 0.21em 0.05em #9b3723);
+}
+#hud #rack {
+  display: flex;
+  gap: 0.54em;
+  padding: 0 1em 0 0.46em;
+}
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 0.16em;
+  min-width: 4.53em;
+}
+.slot .mug {
+  width: 3.42em;
+  margin-top: -0.28em;
+}
+.slot b {
+  font-size: 1.49em;
+}
+.flyHead {
+  position: absolute;
+  width: 4.72em;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 0.1em var(--bone)) drop-shadow(0 0.11em 0.2em #522448) !important;
+}
+.warning {
+  position: absolute;
+  top: 68%;
+  width: 3.54em;
+  filter: drop-shadow(0 0.23em 0.18em #4e203cc4);
+  animation: rev 0.36s ease-in-out infinite alternate;
+}
+.warning.left {
+  left: 0.61em;
+  rotate: -31deg;
+}
+.warning.right {
+  right: 0.61em;
+  rotate: 211deg;
+}
+@keyframes rev {
+  to {
+    transform: translateX(0.32em);
+  }
+}
+#hud #outcome {
+  font-size: 1.42em;
+  height: 2.62em;
+  padding: 0 0.94em;
+  top: 1.02em;
+  right: 4.7em;
+  background: linear-gradient(#de354b, #9b1745);
+}
+#hud #outcome.safe {
+  background: linear-gradient(#09ad99, #0d7276);
+}
+#pause,
+#pause.idle {
+  font-size: min(1vw, 1.778vh);
+  right: 1.39em;
+  top: 1.31em;
+  width: 4.05em;
+  height: 4.05em;
+  padding: 0.88em;
+  border-radius: 50%;
+}
+#pause .replay,
+#pause.idle[aria-label="Replay"] .play {
+  display: none;
+}
+#pause.idle[aria-label="Replay"] .replay {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud *,
+  #hud *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
     </style>
   </head>
   <body>
@@ -283,7 +703,7 @@ main:not([data-ready]) #pause {
         <button id="retry" hidden>Retry</button>
         <noscript>Enable JavaScript to play.</noscript>
       </div>
-      <canvas id="drive" aria-label="Zombie Hayride · County Fair · Step 5"></canvas>
+      <canvas id="drive" aria-label="Zombie Hayride · County Fair · Step 6"></canvas>
       <div id="points" aria-label="Score">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <path
@@ -300,6 +720,10 @@ main:not([data-ready]) #pause {
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <path class="bars" d="M4 2h4v16H4zM12 2h4v16h-4z" />
           <path class="play" d="M4 1 19 10 4 19Z" />
+          <g class="replay">
+            <path d="M2 1v7h7Z"/>
+            <path d="M5 5a7.1 7.1 0 1 1-2 7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          </g>
         </svg>
       </button>
     </main>
@@ -513,7 +937,7 @@ window.hayrideBoot = (() => {
 })();
     </script>
     <script>
-      hayrideBoot.site("drive-52f95f01f0a6.js",[{"url":"wheels-4670a2f4e9de.bin","size":1175669},{"url":"wagon-684f0fdfc2dd.bin","size":351932},{"url":"fair-cd2fbe2bb6e7.bin","size":130051},{"url":"cast-7f444ef45696.bin","size":445254}]).catch(hayrideBoot.fail);
+      hayrideBoot.site("drive-4fd8eb9c2230.js",[{"url":"wheels-4670a2f4e9de.bin","size":1175669},{"url":"wagon-684f0fdfc2dd.bin","size":351932},{"url":"fair-cd2fbe2bb6e7.bin","size":130051},{"url":"cast-7f444ef45696.bin","size":445254}]).catch(hayrideBoot.fail);
     </script>
   </body>
 </html>

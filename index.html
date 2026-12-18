@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23008896%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2226%22%20fill%3D%22%23ffae28%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22%23af3723%22%2F%3E%3Cpath%20stroke%3D%22%23ffce59%22%20stroke-width%3D%225%22%20d%3D%22m11%2030%2022%2022M16%2016l32%2032M30%2011l22%2022M12%2034l23-23M17%2048l31-31M31%2052l21-21%22%2F%3E%3C%2Fsvg%3E" />
     <title>Zombie Hayride · One Turn · Step 4</title>
     <style>
       * {
@@ -2306,7 +2307,7 @@ function makeCourse(scene, sim) {
     for (const { shape, material, cast, receive, list } of batches.values()) {
       const items = new T.InstancedMesh(
         shape,
-        shape === bulbs || shape === pennants || shape === wires ? occluder(material) : material,
+        shape === pennants ? occluder(material) : material,
         list.length,
       );
       list.forEach(([m, c], i) => {
